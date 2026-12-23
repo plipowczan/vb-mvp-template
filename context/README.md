@@ -1,20 +1,25 @@
-# context/ — Twój kontekst z poprzednich tygodni
+# context/: materiały, z których korzysta agent
 
-Tu trzymasz wszystko, co agent ma czytać przy generowaniu brand/PRD/buildu. **Obecność tych plików jest odwzorowana w `CLAUDE.md` i w komendach** — nie zmieniaj nazw folderów bez aktualizacji reguł.
+Tu trzymasz wszystko, co agent ma przeczytać, zanim wygeneruje brand, PRD i kod. Foldery są opisane w `AGENTS.md` i w komendach, więc nie zmieniaj ich nazw bez poprawienia reguł. Nazwy `w1` i `w2` pochodzą z tygodni kursu, z którego jest ten szablon.
 
-## w1/ — Week 1 (Bartosz, walidacja problemu)
-Wrzuć tu (dowolny format, byle treść była):
-- `bhc.md` — Business Hypothesis Canvas
-- `deep-analysis.md` — Deep Analysis Engine
-- `mom-test-notes.md` — notatki z wywiadów
+## w1/: walidacja problemu
 
-## w2/ — Week 2 (Damian, GTM/ICP)
-- `icp.md` — micro-ICP / beachhead
-- `positioning.md` — pozycjonowanie (5 wymiarów, kategoria)
-- `insights-playbook.md` — Customer Insights Playbook + atomy komunikacji
-- `landing-brief.md` — Landing Page Brief (oficjalny handoff z W2)
+Dowolny format, liczy się treść. Na przykład:
+- `bhc.md`: hipoteza biznesowa (Business Hypothesis Canvas)
+- `deep-analysis.md`: analiza problemu i rynku
+- `mom-test-notes.md`: notatki z rozmów z klientami
+
+## w2/: klient i pozycjonowanie
+
+- `icp.md`: kim dokładnie jest pierwszy klient (micro-ICP)
+- `positioning.md`: pozycjonowanie, kategoria, alternatywy
+- `insights-playbook.md`: słowa i cytaty klientów
+- `landing-brief.md`: opis landing page'a albo link do niego
 
 ## brand.md
-**Nie wrzucasz ręcznie** — generuje go komenda `/brand` (krok 1) na podstawie `w2/`. Po wygenerowaniu trafia do `context/brand.md`.
 
-> Liczy się INFORMACJA, nie konkretne nazwy plików. Jeśli masz wszystko w jednym dokumencie — wrzuć go i wskaż agentowi. Komendy czytają treść, nie wymagają sztywnego układu.
+Nie wrzucasz go ręcznie. Powstaje komendą `/brand` na podstawie `w2/`.
+
+> Masz wszystko w jednym dokumencie? Wrzuć go i wskaż agentowi. Komendy czytają treść i nie wymagają takich nazw plików.
+>
+> Notatki z rozmów zawierają dane osób. Trzymaj repozytorium jako prywatne albo usuń z notatek nazwiska i kontakty.

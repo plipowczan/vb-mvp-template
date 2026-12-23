@@ -1,75 +1,87 @@
-# VB MVP Template — Startup Builders #2, Week 3
+# VB MVP Template: szablon startowy do budowy MVP z agentem AI
 
-Forkowalny **szablon build** na 7-dniowy build MVP. Czysty scaffold: kontekst z W1/W2, reguły dla agenta i 4 prompty jako komendy. Tu **budujesz** — materiały do czytania (playbook, prezentacja, prompty paste) są obok.
+Szablon repozytorium do 7-dniowej budowy MVP. W środku jest struktura na Twój kontekst, reguły dla agenta i 4 komendy, które prowadzą od pozycjonowania do listy milestone'ów. Powstał na kurs Startup Builders #2 i jest używany w odcinkach 15 i 16 modułu MVP w Vibers Tribe.
 
-> 📚 **Materiały kursowe (playbook + prompty + prezentacja):** https://github.com/plipowczan/vb-w3-materials
-> Ten repo trzymamy czysty, żeby kontekst agenta nie był zaśmiecony dokumentami.
+Kod aplikacji powstaje tutaj. Opis całego procesu, prompty do wklejania i prezentacja są w osobnym repozytorium, żeby nie zaśmiecały kontekstu agenta: https://github.com/plipowczan/vb-w3-materials
 
-**Jak korzystać — zależnie od ścieżki:**
-- **Track Tech** → *Use this template*, pracujesz w repo, prompty jako komendy `/brand` `/prd` `/reguly` `/milestones`.
-- **Track Builder** → prompty do wklejenia bierzesz z [repo materiałów](https://github.com/plipowczan/vb-w3-materials) (`prompts/`) i kopiujesz do Lovable/v0/czatu. Opcjonalnie użyj tego szablonu jako magazynu kontekstu (artefakty W1/W2 + log decyzji przez GitHub sync).
+## Która ścieżka jest Twoja
 
----
+- **Ścieżka Tech** (Claude Code albo inny agent kodujący): kopiujesz szablon, pracujesz w repozytorium i używasz komend `/brand`, `/prd`, `/reguly`, `/milestones`.
+- **Ścieżka Builder** (Lovable, v0, Bolt): bierzesz [prompty do wklejania](https://github.com/plipowczan/vb-w3-materials/tree/main/prompts) i pracujesz w swoim narzędziu. Ten szablon może Ci służyć jako miejsce na kontekst i log decyzji.
 
-## 1. Załóż swoje repo z tego szablonu (5 min)
+## Co musisz mieć przed startem
 
-1. Kliknij **"Use this template" → Create a new repository** (zielony przycisk u góry) → nazwij jak projekt (np. `clear-table-mvp`). To czystsze niż fork — dostajesz własną historię, bez powiązania z oryginałem.
-2. Sklonuj lokalnie (Track Tech) albo zostaw na GitHub (Track Builder + sync).
-3. Wrzuć artefakty z poprzednich tygodni do `context/` (patrz niżej).
-4. **Track Tech:** otwórz repo w Claude Code — komendy `/brand`, `/prd`, `/reguly`, `/milestones` są od razu dostępne (siedzą w `.claude/commands/`, czytają pliki repo).
-5. **Track Builder:** prompty do wklejenia (wersje z blokami PROMPT START/END) są w [repo materiałów → `prompts/`](https://github.com/plipowczan/vb-w3-materials/tree/main/prompts). Komendy w `.claude/commands/` są dla Claude Code (czytają pliki repo), więc do wklejania użyj tamtych.
+Szablon nie zastępuje rozmów z klientami. Komendy potrzebują informacji z dwóch wcześniejszych etapów:
 
-## 2. Co gdzie wrzucić
+| Folder | Etap | Co wrzucić |
+|---|---|---|
+| `context/w1/` | walidacja problemu | hipoteza biznesowa, analiza problemu, notatki z rozmów z klientami |
+| `context/w2/` | klient i pozycjonowanie | kim jest klient, pozycjonowanie, cytaty z rozmów, opis landing page'a |
+
+Nazwy `w1` i `w2` pochodzą z tygodni kursu i zostały, bo odwołują się do nich komendy. Liczy się treść, a nie nazwy plików: jeden dokument z całością też wystarczy. Jeśli czegoś brakuje, `/prd` dopyta, zamiast zgadywać.
+
+## 1. Załóż repozytorium z szablonu (5 minut)
+
+1. Kliknij **Use this template → Create a new repository** i nazwij je jak projekt, np. `clear-table-mvp`. Dostajesz czystą historię, bez powiązania z oryginałem.
+2. Ustaw repozytorium jako **prywatne**. Trafią do niego notatki z rozmów z klientami.
+3. Ścieżka Tech: sklonuj je na komputer. Ścieżka Builder: może zostać na GitHubie.
+4. Wrzuć swoje materiały do `context/w1/` i `context/w2/`.
+5. Ścieżka Tech: otwórz folder w Claude Code. Komendy działają od razu, bo leżą w `.claude/commands/`.
+
+> **Inny agent niż Claude Code?** Komend z `.claude/commands/` nie zobaczy. Poproś go: „Przepisz pliki z `.claude/commands/` na skille (SKILL.md)” albo skorzystaj z promptów do wklejania.
+
+## 2. Uruchom komendy po kolei
+
+Każdy krok korzysta z wyniku poprzedniego.
+
+| Krok | Komenda | Co powstaje | Z czego korzysta |
+|---|---|---|---|
+| 1 | `/brand` | `context/brand.md` | `context/w2/` |
+| 2 | `/prd` | `prd.md` | `context/w1/`, `context/w2/`, `context/brand.md` |
+| 3 | `/reguly` | reguły w `AGENTS.md` (albo tekst do Knowledge w Lovable) | `prd.md`, `context/brand.md` |
+| 4 | `/milestones` | `goals.md` | `prd.md` |
+
+Po każdym kroku przeczytaj wynik i popraw go, zanim pójdziesz dalej. Błąd w PRD wraca potem w każdym ekranie.
+
+Przebieg całej budowy, od przygotowania do wdrożenia, opisuje [PLAYBOOK.md](https://github.com/plipowczan/vb-w3-materials/blob/main/PLAYBOOK.md).
+
+## 3. Co gdzie leży
 
 ```
 context/
-├─ w1/          ← artefakty Week 1 (Bartosz): bhc.md, deep-analysis.md, mom-test-notes.md
-├─ w2/          ← artefakty Week 2 (Damian): icp.md, positioning.md, insights-playbook.md, landing-brief.md
-└─ brand.md     ← generowany komendą /brand (krok 1) — NIE wrzucasz ręcznie
-
-prd.md          ← generowany /prd (krok 2)
-goals.md        ← generowany /milestones (krok 4) + Twój log decyzji
-CLAUDE.md       ← reguły projektu (Track Tech) — generowane /reguly (krok 3)
-AGENTS.md       ← to samo dla innych narzędzi agentowych (otwarty standard)
-README.md       ← ten plik; po deployu dopisz URL produkcyjny
+├─ w1/          Twoje materiały: walidacja problemu
+├─ w2/          Twoje materiały: klient i pozycjonowanie
+└─ brand.md     powstaje z /brand
+prd.md          powstaje z /prd
+goals.md        powstaje z /milestones, plus log decyzji
+AGENTS.md       reguły projektu, jedyne miejsce, w którym je zmieniasz
+CLAUDE.md       jedna linia, która wczytuje AGENTS.md
+README.md       ten plik; po wdrożeniu dopisz adres swojej aplikacji
 ```
 
-**Zasada:** struktura folderów jest **odwzorowana w `CLAUDE.md` i w komendach** — agent wie, że kontekst W1 siedzi w `context/w1/`, brand w `context/brand.md` itd. Nie zmieniaj nazw bez aktualizacji `CLAUDE.md`.
+Agent zna tę strukturę z `AGENTS.md`. Jeśli zmienisz nazwę folderu, popraw ją też tam i w komendach.
 
-## 3. Kolejność (każdy krok konsumuje poprzedni)
+**Kluczy i haseł nie zapisuj w żadnym z tych plików.** Ich miejsce to `.env.local`, który jest już w `.gitignore`.
 
-| Krok | Komenda | Output | Konsumuje |
-|---|---|---|---|
-| 1 | `/brand` | `context/brand.md` | `context/w2/` (ICP, positioning) |
-| 2 | `/prd` | `prd.md` | `context/w1/` + `context/w2/` + `brand.md` |
-| 3 | `/reguly` | `CLAUDE.md` / `AGENTS.md` / Lovable Knowledge | `prd.md` + `brand.md` |
-| 4 | `/milestones` | `goals.md` | `prd.md` |
+## 4. Skille zamiast komend (opcjonalnie, Claude Code)
 
-Pełny opis każdej fazy (Fazy 0–5, anty-wzorce, realne czasy): **[PLAYBOOK.md w repo materiałów](https://github.com/plipowczan/vb-w3-materials/blob/main/PLAYBOOK.md)**.
-
-## 4. Track Tech — skille z shared-skills (opcjonalnie)
-
-Zamiast komendy `/prd` możesz użyć pełnego skilla `prd`, a w Fazie 4 skilla `/prepare-goal`. Instalacja w Claude Code:
+Zamiast `/prd` możesz użyć pełniejszego skilla `/ss:prd`, a przy pracy nad milestone'ami skilla `/ss:prepare-goal`. Oba są w otwartym repozytorium [shared-skills](https://github.com/200iqlabs/shared-skills). W Claude Code wpisz po kolei:
 
 ```
 /plugin marketplace add 200iqlabs/shared-skills
-/plugin install 200iqlabs-agent-skills
 ```
 
-Alternatywnie jako **submoduł** repo (jeśli wolisz mieć skille wersjonowane razem z projektem):
-
 ```
-git submodule add https://github.com/200iqlabs/shared-skills shared-skills
+/plugin install ss@shared-skills
 ```
 
-Komendy w `.claude/commands/` to **uniwersalne odpowiedniki** skilli — działają bez instalacji, w każdym narzędziu. Jeśli skill jest w shared-skills (`prd`, `prepare-goal`) → użyj skilla. Jeśli nie ma (brand, reguły, milestones) → komenda z tego repo.
+Potem uruchom Claude Code od nowa. To samo z terminala: `claude plugin marketplace add 200iqlabs/shared-skills`, a potem `claude plugin install ss@shared-skills`.
+
+Komendy z tego szablonu działają bez instalowania czegokolwiek.
 
 ## 5. Log decyzji
 
-`goals.md` ma sekcję **Log decyzji** — dopisuj 1 linię na sesję ("M3: wybrałem flow bez koszyka, bo §3 ma jeden produkt").
-- **Track Tech:** poproś agenta `dopisz decyzje z tej sesji do goals.md`.
-- **Track Builder:** Lovable nie zapisze do pliku z czatu — prowadź ręcznie, albo commituj przez GitHub sync.
+Na końcu `goals.md` jest sekcja **Log decyzji**. Dopisuj jedną linię na sesję, np. „M3: flow bez koszyka, bo §3 ma jeden produkt”.
 
----
-
-_Pytania w trakcie tygodnia → grupa programu. Bloker > 30 min = pisz._
+- Ścieżka Tech: poproś agenta „dopisz decyzje z tej sesji do goals.md”.
+- Ścieżka Builder: Lovable nie zapisze tego z czatu, więc dopisuj ręcznie.

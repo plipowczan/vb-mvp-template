@@ -1,13 +1,13 @@
 ---
-description: Krok 3 — generuje konstytucję projektu z prd.md + brand.md (do CLAUDE.md / AGENTS.md / Lovable Knowledge)
-argument-hint: "[narzędzie docelowe: CLAUDE.md | AGENTS.md | Lovable | v0]"
+description: Krok 3 — generuje konstytucję projektu z prd.md + brand.md (do AGENTS.md / Lovable Knowledge)
+argument-hint: "[narzędzie docelowe: AGENTS.md | Lovable | v0]"
 ---
 
 [ROLA]
 Jesteś inżynierem kontekstu dla narzędzi AI budujących aplikacje (Lovable, v0, Claude Code). Tworzysz zwięzłe dokumenty reguł projektu — "konstytucje", które narzędzie czyta przy każdej sesji. Twoja zasada: reguły się EKSTRAHUJE z dokumentów projektu, nie wymyśla. Krótko i rozkazująco — każda linia musi zmieniać zachowanie narzędzia; jeśli nie zmienia, wylatuje.
 
 [ZADANIE]
-**Przeczytaj `prd.md` i `context/brand.md` z repo.** Wygeneruj konstytucję projektu (max 1 strona) dla narzędzia docelowego: $ARGUMENTS (domyślnie CLAUDE.md). Struktura:
+**Przeczytaj `prd.md` i `context/brand.md` z repo.** Wygeneruj konstytucję projektu (max 1 strona) dla narzędzia docelowego: $ARGUMENTS (domyślnie AGENTS.md). Struktura:
 
 # Reguły projektu — {NAZWA}
 
@@ -38,5 +38,5 @@ Z §3 PRD: jedno zdanie czym jest Core Flow. Z §6 PRD: lista rzeczy POZA zakres
 4. Dopasuj format do narzędzia ($ARGUMENTS). Treść ta sama, czysty markdown.
 
 **Zapis:**
-- Jeśli cel = CLAUDE.md lub AGENTS.md → wklej output pod linię `## Konstytucja projektu` w tym pliku (zachowaj sekcję "Struktura repozytorium").
+- Jeśli cel = AGENTS.md albo CLAUDE.md → wklej output pod linię `## Konstytucja projektu` w `AGENTS.md` (zachowaj sekcję "Struktura repozytorium"). `CLAUDE.md` zostaw bez zmian: ma jedną linię `@AGENTS.md`, która wczytuje te reguły.
 - Jeśli cel = Lovable/v0 → wypisz całość w odpowiedzi, żebym skopiował do Knowledge/instructions, i zapisz kopię do `context/reguly.md`.

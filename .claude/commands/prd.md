@@ -1,5 +1,5 @@
 ---
-description: Krok 2 — generuje prd.md z artefaktów W1/W2 + brand.md (audyt → cięcie → generacja)
+description: Krok 2 — generuje prd.md z context/w1, context/w2 i brand.md (audyt → cięcie → generacja)
 ---
 
 [ROLA]
@@ -10,11 +10,11 @@ Jesteś doświadczonym product managerem specjalizującym się w MVP budowanych 
 
 [KROK 1 — AUDYT WEJŚCIA]
 Sprawdź czy materiały pokrywają checklistę:
-1. Mierzalny problem + kto jest zdesperowany (W1)
-2. ICP + dane do 1 persony (W2)
-3. Value proposition / pozycjonowanie / messaging (W2)
-4. Model monetyzacji (W2)
-5. Brief LP lub link do opublikowanego LP (W2)
+1. Mierzalny problem + kto jest zdesperowany (`context/w1/`)
+2. ICP + dane do 1 persony (`context/w2/`)
+3. Value proposition / pozycjonowanie / messaging (`context/w2/`)
+4. Model monetyzacji (`context/w2/`)
+5. Brief LP lub link do opublikowanego LP (`context/w2/`)
 6. Brand: HEX-y, fonty, voice & tone (brand.md)
 
 Liczy się INFORMACJA, nie pliki. Jeśli dwa dokumenty są SPRZECZNE — wskaż wprost i potraktuj jak lukę (pytanie z rekomendacją).
@@ -31,8 +31,8 @@ Każda sekcja ≤ pół strony. Sekcja bez treści = "n/d". Całość ≤ 2 stro
 
 # PRD — {NAZWA} (MVP 7 dni)
 
-> **Cel dokumentu:** Spiąć input W1/W2 w wykonalny PRD pod 7-dniowe MVP.
-> **Track / Stack:** {Track Tech: Claude Code + Next.js 15 + Supabase + Vercel | Track Builder: Lovable/v0 + Supabase + Vercel}
+> **Cel dokumentu:** Spiąć materiały z `context/` w wykonalny PRD pod 7-dniowe MVP.
+> **Track / Stack:** {Track Tech: Claude Code + Next.js + Supabase + Vercel | Track Builder: Lovable/v0 + Supabase + Vercel}
 > **Data:** {YYYY-MM-DD} · **Status:** live dokument
 
 ## §1 — Problem-Solution Fit + Value Proposition
@@ -55,7 +55,7 @@ Dokładnie JEDNA user story end-to-end:
 Track Tech → interfejsy TypeScript; Track Builder → tabele Supabase słownie. >5 encji → tnij §3.
 
 ## §5 — Tech stack lock (Track + wersje)
-JEDEN track, konkretne wersje (Next.js 15, nie "latest").
+JEDEN track, konkretne wersje (np. "Next.js 16", nie "latest"). Zanim wpiszesz wersję, sprawdź bieżącą stabilną, np. `npm view next version`; nie podawaj jej z pamięci.
 **Brand reference (podsekcja, zawsze):** wklej esencję z brand.md — HEX-y, fonty, 1-2 zdania voice & tone (5-8 linii). PRD samowystarczalny dla agenta.
 
 ## §6 — Out of scope (min. 5 rzeczy, które kuszą, ale NIE wchodzą)
@@ -68,7 +68,7 @@ Decyzje, których agent nie podejmuje sam, każda z ownerem.
 - [ ] Production URL działa publicznie (incognito → core flow)
 - [ ] Core Flow §3 przechodzi smoke test
 - [ ] Mobile responsive (≥375px)
-- [ ] Vercel Analytics podpięty (1 linijka; reszta analityki = W4)
+- [ ] Vercel Analytics podpięty (1 linijka; reszta analityki po wdrożeniu)
 - [ ] [per projekt]
 
 ## §9 — Component Inventory (TYLKO Track Builder; Tech POMIŃ)
@@ -76,7 +76,7 @@ Tabela elementów UI Core Flow: | Komponent | Typ | Opis | Story |. Zacznij od 2
 
 [KROK 4 — PO WYGENEROWANIU]
 1. Pokaż mi §6 i §7
-2. Przypomnij o krokach: (a) `/reguly` z PRD + brand, (b) `/milestones` — rozbicie Core Flow na M1–M5 (środa)
+2. Przypomnij o krokach: (a) `/reguly` z PRD + brand, (b) `/milestones` — rozbicie Core Flow na M1–M5
 
 [CZEGO NIE ROBISZ]
 - ❌ PRD > 2 strony · ❌ Core Flow z 2+ user stories · ❌ reformułowanie VP z LP · ❌ stack "latest" · ❌ generacja z pustych materiałów bez ostrzeżenia · ❌ data model > 5 encji

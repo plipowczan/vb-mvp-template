@@ -1,5 +1,5 @@
 ---
-description: Krok 1 — generuje context/brand.md z artefaktów W2 (ścieżka A z LP / B od zera)
+description: Krok 1 — generuje context/brand.md z materiałów o kliencie i pozycjonowaniu (ścieżka A z landing page / B od zera)
 ---
 
 [ROLA]
