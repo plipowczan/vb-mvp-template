@@ -38,5 +38,10 @@ Z §3 PRD: jedno zdanie czym jest Core Flow. Z §6 PRD: lista rzeczy POZA zakres
 4. Dopasuj format do narzędzia ($ARGUMENTS). Treść ta sama, czysty markdown.
 
 **Zapis:**
-- Jeśli cel = AGENTS.md albo CLAUDE.md → wklej output pod linię `## Konstytucja projektu` w `AGENTS.md` (zachowaj sekcję "Struktura repozytorium"). `CLAUDE.md` zostaw bez zmian: ma jedną linię `@AGENTS.md`, która wczytuje te reguły.
+- Jeśli cel = AGENTS.md albo CLAUDE.md → zapisz w `AGENTS.md`:
+  1. W tytule pliku (pierwsza linia) wpisz nazwę projektu z `prd.md`.
+  2. Sekcję "Struktura repozytorium" zostaw bez zmian.
+  3. Sekcję "Konwencje techniczne" zastąp swoimi konwencjami (jedna lista w całym pliku) i zachowaj regułę o kluczach w `.env.local`.
+  4. Całą treść pod nagłówkiem `## Konstytucja projektu`, do końca pliku, zastąp wynikiem: bez tytułu, sekcje jako `###`. Tak samo przy ponownym uruchomieniu, żeby nic się nie dublowało.
+  5. `CLAUDE.md` zostaw bez zmian: ma jedną linię `@AGENTS.md`, która wczytuje te reguły.
 - Jeśli cel = Lovable/v0 → wypisz całość w odpowiedzi, żebym skopiował do Knowledge/instructions, i zapisz kopię do `context/reguly.md`.

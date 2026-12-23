@@ -14,7 +14,8 @@ Dowolny format, liczy się treść. Na przykład:
 - `icp.md`: kim dokładnie jest pierwszy klient (micro-ICP)
 - `positioning.md`: pozycjonowanie, kategoria, alternatywy
 - `insights-playbook.md`: słowa i cytaty klientów
-- `landing-brief.md`: opis landing page'a albo link do niego
+- `landing-brief.md`: link do landing page'a albo jego opis
+- `monetyzacja.md`: jak produkt ma zarabiać (może być: na razie nic)
 
 ## brand.md
 

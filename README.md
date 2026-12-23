@@ -6,8 +6,8 @@ Kod aplikacji powstaje tutaj. Opis całego procesu, prompty do wklejania i preze
 
 ## Która ścieżka jest Twoja
 
-- **Ścieżka Tech** (Claude Code albo inny agent kodujący): kopiujesz szablon, pracujesz w repozytorium i używasz komend `/brand`, `/prd`, `/reguly`, `/milestones`.
-- **Ścieżka Builder** (Lovable, v0, Bolt): bierzesz [prompty do wklejania](https://github.com/plipowczan/vb-w3-materials/tree/main/prompts) i pracujesz w swoim narzędziu. Ten szablon może Ci służyć jako miejsce na kontekst i log decyzji.
+- **Ścieżka Tech** (w komendach: Track Tech; Claude Code albo inny agent kodujący): kopiujesz szablon, pracujesz w repozytorium i używasz komend `/brand`, `/prd`, `/reguly`, `/milestones`.
+- **Ścieżka Builder** (w komendach: Track Builder; Lovable, v0, Bolt): bierzesz [prompty do wklejania](https://github.com/plipowczan/vb-w3-materials/tree/main/prompts) i pracujesz w swoim narzędziu. Ten szablon może Ci służyć jako miejsce na kontekst i log decyzji.
 
 ## Co musisz mieć przed startem
 
@@ -16,7 +16,7 @@ Szablon nie zastępuje rozmów z klientami. Komendy potrzebują informacji z dw�
 | Folder | Etap | Co wrzucić |
 |---|---|---|
 | `context/w1/` | walidacja problemu | hipoteza biznesowa, analiza problemu, notatki z rozmów z klientami |
-| `context/w2/` | klient i pozycjonowanie | kim jest klient, pozycjonowanie, cytaty z rozmów, opis landing page'a |
+| `context/w2/` | klient i pozycjonowanie | kim jest klient, pozycjonowanie, cytaty z rozmów, link do landing page'a (jeśli jest), jak produkt ma zarabiać |
 
 Nazwy `w1` i `w2` pochodzą z tygodni kursu i zostały, bo odwołują się do nich komendy. Liczy się treść, a nie nazwy plików: jeden dokument z całością też wystarczy. Jeśli czegoś brakuje, `/prd` dopyta, zamiast zgadywać.
 
@@ -36,10 +36,18 @@ Każdy krok korzysta z wyniku poprzedniego.
 
 | Krok | Komenda | Co powstaje | Z czego korzysta |
 |---|---|---|---|
-| 1 | `/brand` | `context/brand.md` | `context/w2/` |
+| 1 | `/brand` | `context/brand.md` | `context/w2/`, w razie potrzeby `context/w1/` |
 | 2 | `/prd` | `prd.md` | `context/w1/`, `context/w2/`, `context/brand.md` |
-| 3 | `/reguly` | reguły w `AGENTS.md` (albo tekst do Knowledge w Lovable) | `prd.md`, `context/brand.md` |
+| 3 | `/reguly` | reguły w `AGENTS.md` (dla Lovable i v0: tekst do wklejenia i kopia w `context/reguly.md`) | `prd.md`, `context/brand.md` |
 | 4 | `/milestones` | `goals.md` | `prd.md` |
+
+Słowa, które zobaczysz w wynikach:
+
+- **Core Flow**: jedna ścieżka użytkownika od wejścia do efektu. W 7 dni budujesz tylko ją.
+- **Micro-ICP**: wąsko opisany pierwszy klient.
+- **DoD (Definition of Done)**: warunki, po których poznasz, że krok jest skończony. Każdy da się sprawdzić na „tak” albo „nie”.
+- **Tura**: jeden krok agenta w Claude Code. Limit tur chroni przed pracą bez końca.
+- **`/goal`**: polecenie Claude Code, które każe agentowi pracować aż do spełnienia warunku. Gotowe polecenia dostajesz w `goals.md` (ścieżka Tech). Wklejasz po jednym, w nowej sesji, i sprawdzasz wynik przed następnym.
 
 Po każdym kroku przeczytaj wynik i popraw go, zanim pójdziesz dalej. Błąd w PRD wraca potem w każdym ekranie.
 
@@ -81,7 +89,7 @@ Komendy z tego szablonu działają bez instalowania czegokolwiek.
 
 ## 5. Log decyzji
 
-Na końcu `goals.md` jest sekcja **Log decyzji**. Dopisuj jedną linię na sesję, np. „M3: flow bez koszyka, bo §3 ma jeden produkt”.
+Na końcu `goals.md` jest sekcja **Log decyzji**. Dopisuj jedną linię na sesję, np. „[2027-01-14] M3: flow bez koszyka, bo §3 ma jeden produkt”.
 
 - Ścieżka Tech: poproś agenta „dopisz decyzje z tej sesji do goals.md”.
 - Ścieżka Builder: Lovable nie zapisze tego z czatu, więc dopisuj ręcznie.

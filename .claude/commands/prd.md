@@ -13,7 +13,7 @@ Sprawdź czy materiały pokrywają checklistę:
 1. Mierzalny problem + kto jest zdesperowany (`context/w1/`)
 2. ICP + dane do 1 persony (`context/w2/`)
 3. Value proposition / pozycjonowanie / messaging (`context/w2/`)
-4. Model monetyzacji (`context/w2/`)
+4. Model monetyzacji (`context/w2/`; "na razie nic" to też odpowiedź)
 5. Brief LP lub link do opublikowanego LP (`context/w2/`)
 6. Brand: HEX-y, fonty, voice & tone (brand.md)
 
@@ -55,7 +55,8 @@ Dokładnie JEDNA user story end-to-end:
 Track Tech → interfejsy TypeScript; Track Builder → tabele Supabase słownie. >5 encji → tnij §3.
 
 ## §5 — Tech stack lock (Track + wersje)
-JEDEN track, konkretne wersje (np. "Next.js 16", nie "latest"). Zanim wpiszesz wersję, sprawdź bieżącą stabilną, np. `npm view next version`; nie podawaj jej z pamięci.
+JEDEN track, konkretne wersje (np. "Next.js 16", nie "latest"). Zanim wpiszesz wersję, sprawdź bieżącą stabilną w sieci albo przez `npm view next version`; nie podawaj jej z pamięci, a niesprawdzoną oznacz.
+Jeśli track nie wynika z materiałów: uruchomienie w Claude Code oznacza Track Tech, w innym razie zapytaj.
 **Brand reference (podsekcja, zawsze):** wklej esencję z brand.md — HEX-y, fonty, 1-2 zdania voice & tone (5-8 linii). PRD samowystarczalny dla agenta.
 
 ## §6 — Out of scope (min. 5 rzeczy, które kuszą, ale NIE wchodzą)

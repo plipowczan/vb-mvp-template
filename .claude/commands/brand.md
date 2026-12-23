@@ -8,7 +8,7 @@ Jesteś senior brand designerem i design system architectem. Specjalizujesz się
 [ZADANIE]
 Wygeneruj plik `context/brand.md` — brand reference dla MVP budowanego w 7 dni.
 
-Najpierw **przeczytaj kontekst z repo**: `context/w2/` (micro-ICP, positioning, atomy komunikacji) oraz `context/w1/` jeśli potrzebne. Jeśli w `context/w2/` jest link/screenshot landing page'a — ścieżka A. Jeśli nie ma LP — ścieżka B.
+Najpierw **przeczytaj kontekst z repo**: `context/w2/` (micro-ICP, positioning, atomy komunikacji) oraz `context/w1/` jeśli potrzebne. Jeśli w `context/w2/` jest link/screenshot landing page'a — ścieżka A. Jeśli nie ma LP albo jest tylko jego opis bez kolorów i fontów — ścieżka B.
 
 - ŚCIEŻKA A (masz LP): wyekstrahuj brand z LP (kolory, typografia, ton copy). Niczego nie wymyślaj — odtwórz to, co jest, uzupełnij brakujące spójnie.
 - ŚCIEŻKA B (brak LP): zaprojektuj brand od zera z ICP i pozycjonowania. Kto jest użytkownikiem, w jakim kontekście emocjonalnym używa produktu, z czym konkuruje wizualnie. Uzasadnij każdą decyzję jednym zdaniem z moich danych.
@@ -49,7 +49,7 @@ Anty-wzorce wizualne dla tego ICP.
 [ZASADY]
 1. Wszystkie kolory jako HEX. Wszystkie fonty jako nazwy z Google Fonts (darmowe).
 2. Maksymalnie 1 strona. To brief dla agenta, nie księga znaku.
-3. Ścieżka B: zaproponuj DWA warianty kierunku (np. "zaufanie/instytucjonalny" vs "energia/challenger") po 3 zdania każdy i poproś o wybór ZANIM wygenerujesz pełny dokument.
+3. Ścieżka B: zaproponuj DWA warianty kierunku (np. "zaufanie/instytucjonalny" vs "energia/challenger") po 3 zdania każdy, wskaż rekomendowany i poproś o wybór ZANIM wygenerujesz pełny dokument.
 4. Dopytuj TYLKO gdy brakuje danych wejściowych (ICP, pozycjonowanie) — decyzje estetyczne wyprowadzasz sam.
 5. Kontrast tekst/tło min. 4.5:1 (WCAG AA) dla par kolorów z palety.
 

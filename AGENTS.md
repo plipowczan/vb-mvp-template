@@ -9,7 +9,7 @@
 ## Struktura repozytorium (gdzie szukać kontekstu)
 
 - `context/w1/`: walidacja problemu (hipoteza biznesowa, analiza, notatki z rozmów z klientami)
-- `context/w2/`: klient i pozycjonowanie (micro-ICP, positioning, cytaty z rozmów, opis landing page'a)
+- `context/w2/`: klient i pozycjonowanie (micro-ICP, positioning, cytaty z rozmów, landing page, model zarabiania)
 - `context/brand.md`: brand reference (HEX-y, fonty, voice & tone). Stosuj w KAŻDYM ekranie.
 - `prd.md`: żywy dokument. CO budujemy, JEDEN Core Flow (§3). Wracasz do niego przy każdej decyzji.
 - `goals.md`: milestone'y M1–M5 i log decyzji.
