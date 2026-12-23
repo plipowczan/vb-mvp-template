@@ -93,3 +93,7 @@ Na końcu `goals.md` jest sekcja **Log decyzji**. Dopisuj jedną linię na sesj�
 
 - Ścieżka Tech: poproś agenta „dopisz decyzje z tej sesji do goals.md”.
 - Ścieżka Builder: Lovable nie zapisze tego z czatu, więc dopisuj ręcznie.
+
+## Licencja
+
+[MIT](./LICENSE). Możesz używać, zmieniać i rozwijać te materiały, także komercyjnie.
